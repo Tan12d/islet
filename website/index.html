@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Islet · A living island for the top of your Windows screen</title>
+  <meta name="description" content="Islet sits at the top of your Windows screen and opens into music with synced lyrics, timers, clipboard, files, your phone's calls and a developer dashboard. It shrinks to a thin line when an app goes fullscreen.">
+  <meta property="og:title" content="Islet for Windows">
+  <meta property="og:description" content="A living island for the top of your Windows screen: music, timers, clipboard, files, phone calls and more, one hover away.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"My laptop has no notch. Does Islet still work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Islet draws its own island at the top centre of any screen, so it works on laptops, desktops and external monitors alike."}},
+    {"@type":"Question","name":"Will it get in the way of games, videos or maximized apps?","acceptedAnswer":{"@type":"Answer","text":"No. When an app fills the screen, Islet shrinks to a thin line by default. You can make it hide completely or stay as it is in Settings, under Gaming."}},
+    {"@type":"Question","name":"Which music apps does it work with?","acceptedAnswer":{"@type":"Answer","text":"Any app that shows up in the Windows media controls, such as Spotify, Apple Music, YouTube in a browser or VLC."}},
+    {"@type":"Question","name":"Does Islet send my data anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. Your clipboard, notes, files and phone notifications stay on your PC. Pages that need the internet, like lyrics, weather or a calendar you connect, only fetch what they show."}}
+  ]}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="#top"><img src="assets/favicon.png" alt="" width="30" height="30"><span><b>Islet</b><small>A living island for Windows</small></span></a>
+      <ul class="nav-links">
+        <li><a href="#tour">Tour</a></li>
+        <li><a href="#gaming">Gaming</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#phone">Phone</a></li>
+        <li><a href="#developers">Developers</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn-sm btn-light nav-cta" href="Islet-Setup.exe" download>Download</a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <ul>
+      <li><a href="#tour">Tour</a></li>
+      <li><a href="#gaming">Gaming</a></li>
+      <li><a href="#music">Music</a></li>
+      <li><a href="#phone">Phone</a></li>
+      <li><a href="#developers">Developers</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn btn-primary" href="Islet-Setup.exe" download>Download for Windows</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <h1 class="display">The top of your screen, <br><span class="grad">brought to life.</span></h1>
+      <p class="lead">Islet is a small island under your camera that opens into your music, timers, clipboard, files and phone calls. Built for Windows.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="Islet-Setup.exe" download><i class="ph ph-windows-logo" aria-hidden="true"></i>Download for Windows</a>
+        <a class="btn btn-light" href="#tour">See it in action</a>
+      </div>
+      <p class="small">Version 3.7.0 · 211 MB · Windows 11</p>
+
+      <div class="laptop reveal">
+        <div class="lid"><div class="screen sunset" id="hero-stage">
+          <div class="island">
+            <img class="shot is-on" data-state="rest" src="assets/shots/compact_media.png" alt="Islet resting as a small pill with the song's cover and a waveform" style="--w:24%">
+            <img class="shot" data-state="music" src="assets/shots/music.png" alt="Music card with album art, a wavy scrubber, controls and synced lyrics" style="--w:36%">
+            <img class="shot" data-state="home" src="assets/shots/home.png" alt="Home panel with now playing, system, calendar, focus timer, clipboard and notes" style="--w:56%">
+            <img class="shot" data-state="call" src="assets/shots/call.png" alt="Islet showing an incoming phone call" style="--w:30%">
+          </div>
+          <div class="taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div></div>
+        <div class="base"></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Island states" data-tabs="hero-stage" data-auto>
+        <button class="tab is-on" role="tab" aria-selected="true" data-target="rest" data-note="<b>Resting.</b> A small pill under your camera with the song that is playing.">Resting</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="music" data-note="<b>Music.</b> Hover to peek at the cover, the scrubber and the lyrics.">Music</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="home" data-note="<b>Home.</b> Click to open everything at once, with a dock of your pages.">Home</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="call" data-note="<b>Calls.</b> Your phone rings on your PC, right where you are looking.">Call</button>
+      </div>
+      <p class="tab-note" aria-live="polite"><b>Resting.</b> A small pill under your camera with the song that is playing.</p>
+    </section>
+
+    <!-- Tour carousel -->
+    <section class="carousel" id="tour">
+      <div class="head reveal">
+        <h2 class="h2">One hover. <br><span class="grey">Everything you reach for.</span></h2>
+      </div>
+      <div class="track reveal" tabindex="0" aria-label="Islet pages">
+        <figure class="slide"><div class="laptop"><div class="lid"><div class="screen sunset"><div class="island"><img src="assets/shots/home.png" alt="Home panel" style="--w:62%" loading="lazy"></div></div></div><div class="base"></div></div><p><b>Home.</b> Music, system, calendar, focus and notes in one view.</p></figure>
+        <figure class="slide"><div class="laptop"><div class="lid"><div class="screen night"><div class="island"><img src="assets/shots/music_full.png" alt="Full music player with lyrics" style="--w:62%" loading="lazy"></div></div></div><div class="base"></div></div><p><b>Music.</b> Lyrics that keep time with the song.</p></figure>
+        <figure class="slide"><div class="laptop"><div class="lid"><div class="screen lagoon"><div class="island"><img src="assets/shots/timers.png" alt="Timers page" style="--w:62%" loading="lazy"></div></div></div><div class="base"></div></div><p><b>Timers.</b> Focus sessions, a stopwatch and alarms.</p></figure>
+        <figure class="slide"><div class="laptop"><div class="lid"><div class="screen night"><div class="island"><img src="assets/shots/system.png" alt="System page" style="--w:62%" loading="lazy"></div></div></div><div class="base"></div></div><p><b>System.</b> CPU, memory, disk and battery at a glance.</p></figure>
+        <figure class="slide"><div class="laptop"><div class="lid"><div class="screen sunset"><div class="island"><img src="assets/shots/ocr.png" alt="Screen text page" style="--w:62%" loading="lazy"></div></div></div><div class="base"></div></div><p><b>Screen text.</b> Copy the words out of any picture or video.</p></figure>
+        <figure class="slide"><div class="laptop"><div class="lid"><div class="screen lagoon"><div class="island"><img src="assets/shots/dev.png" alt="Developer page" style="--w:62%" loading="lazy"></div></div></div><div class="base"></div></div><p><b>Developer.</b> Local servers, git, CI and Docker in one place.</p></figure>
+      </div>
+      <div class="car-ctrl">
+        <div class="dots" role="group" aria-label="Choose a slide"></div>
+        <div class="arrows"><button class="prev" aria-label="Previous"><i class="ph ph-caret-left"></i></button><button class="next" aria-label="Next"><i class="ph ph-caret-right"></i></button></div>
+      </div>
+    </section>
+
+    <!-- Gaming -->
+    <section id="gaming">
+      <div class="head reveal">
+        <h2 class="h2">Going fullscreen? <br><span class="grey">It steps aside.</span></h2>
+        <p class="lead">When a game, a video or a maximized window fills the screen, Islet slims down to a thin line. Hover it and it opens as usual.</p>
+      </div>
+      <div class="art sunset reveal" id="game-stage">
+        <div class="film" aria-hidden="true"><i class="ph ph-play-circle play"></i><span class="tag">Fullscreen video</span><span class="bar"></span></div>
+        <div class="island">
+          <img class="shot is-on" data-state="line" src="assets/shots/line.png" alt="Islet as a thin line at the top of the screen" style="--w:12%">
+          <img class="shot" data-state="strip" src="assets/shots/strip.png" alt="Gamer strip with FPS, ping, CPU, RAM, network and the time" style="--w:56%">
+          <img class="shot" data-state="keep" src="assets/shots/compact_media.png" alt="Islet left as it is" style="--w:24%">
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Fullscreen behaviour" data-tabs="game-stage">
+        <button class="tab is-on" role="tab" aria-selected="true" data-target="line" data-note="<b>Thin line.</b> The default. It covers nothing and opens when you hover it.">Thin line</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="strip" data-note="<b>Gamer strip.</b> FPS, ping, CPU and RAM in a slim bar while you play.">Gamer strip</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="keep" data-note="<b>Keep it.</b> Leave the island just as it is, even over fullscreen apps.">Keep it</button>
+      </div>
+      <p class="tab-note" aria-live="polite"><b>Thin line.</b> The default. It covers nothing and opens when you hover it.</p>
+      <ul class="icons reveal">
+        <li><i class="ph ph-arrows-in-line-vertical" aria-hidden="true"></i><p><b>A thin line.</b> Games, videos and maximized windows get the whole screen back.</p></li>
+        <li><i class="ph ph-cursor-click" aria-hidden="true"></i><p><b>Still one hover away.</b> Point at the line and the island opens as usual.</p></li>
+        <li><i class="ph ph-game-controller" aria-hidden="true"></i><p><b>Gamer strip.</b> Frame rate, ping and load, without a separate overlay app.</p></li>
+        <li><i class="ph ph-eye-slash" aria-hidden="true"></i><p><b>Or hide it.</b> Make it vanish until you leave fullscreen.</p></li>
+        <li><i class="ph ph-monitor" aria-hidden="true"></i><p><b>Any monitor.</b> Pick the screen, keep it centred or move it to a side.</p></li>
+        <li><i class="ph ph-keyboard" aria-hidden="true"></i><p><b>Your shortcuts.</b> Change or turn off every key in Settings.</p></li>
+      </ul>
+    </section>
+
+    <!-- Music -->
+    <section id="music">
+      <div class="head reveal">
+        <h2 class="h2">Your song, <br><span class="grad">word for word.</span></h2>
+        <p class="lead">Works with anything that plays through Windows, from Spotify to a YouTube tab. Synced lyrics come from the free LRCLIB library.</p>
+      </div>
+      <div class="laptop reveal">
+        <div class="lid"><div class="screen night" id="music-stage">
+          <div class="island">
+            <img class="shot is-on" data-state="compact" src="assets/shots/compact_media2.png" alt="Compact music pill" style="--w:24%">
+            <img class="shot" data-state="card" src="assets/shots/music.png" alt="Music card with lyrics" style="--w:36%">
+            <img class="shot" data-state="full" src="assets/shots/music_full.png" alt="Full music player with lyrics" style="--w:56%">
+          </div>
+          <div class="taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div></div>
+        <div class="base"></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Music views" data-tabs="music-stage">
+        <button class="tab is-on" role="tab" aria-selected="true" data-target="compact" data-note="<b>Compact.</b> The cover and a live waveform, small enough to forget about.">Compact</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="card" data-note="<b>Card.</b> A scrubber you can drag, controls and the current line of lyrics.">Card</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="full" data-note="<b>Full player.</b> Big art and the lyrics scrolling along with the song.">Full player</button>
+      </div>
+      <p class="tab-note" aria-live="polite"><b>Compact.</b> The cover and a live waveform, small enough to forget about.</p>
+    </section>
+
+    <!-- Privacy glow -->
+    <section class="glow reveal" aria-labelledby="privacy-h">
+      <p class="glow-word" aria-hidden="true">ON YOUR PC</p>
+      <h2 class="h2" id="privacy-h">No account. <br><span class="grey">Nothing sent away.</span></h2>
+      <p class="lead">Your clipboard, notes, files and phone notifications never leave your computer. Pages that need the internet, like lyrics, weather or a calendar you connect, only fetch what they show. <a href="privacy.html" class="grad">Read the privacy note ›</a></p>
+    </section>
+
+    <!-- Phone -->
+    <section id="phone">
+      <div class="head reveal">
+        <h2 class="h2">Your phone, <br><span class="grey">on your PC.</span></h2>
+        <p class="lead">Connect your phone in Phone Link, which comes with Windows, and calls and notifications pop up on the island. Islet reads them on your PC and never sends them anywhere.</p>
+      </div>
+      <div class="art lagoon reveal" id="phone-stage">
+        <div class="island">
+          <img class="shot is-on" data-state="recent" src="assets/shots/phone.png" alt="Phone page listing a call, a message and a text" style="--w:56%">
+          <img class="shot" data-state="ring" src="assets/shots/call.png" alt="Incoming call on the island" style="--w:30%">
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Phone views" data-tabs="phone-stage">
+        <button class="tab is-on" role="tab" aria-selected="true" data-target="recent" data-note="<b>Recent.</b> The last few calls and messages, one click away.">Recent</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="ring" data-note="<b>Incoming call.</b> The caller's name pops up wherever you are working.">Incoming call</button>
+      </div>
+      <p class="tab-note" aria-live="polite"><b>Recent.</b> The last few calls and messages, one click away.</p>
+    </section>
+
+    <!-- Developers -->
+    <section id="developers">
+      <div class="head reveal">
+        <h2 class="h2">Made for people <br><span class="grad">who ship code.</span></h2>
+        <p class="lead">See which local servers are running and stop one with a click. Pick a project folder to follow its branch, changes, CI and containers.</p>
+      </div>
+      <div class="laptop reveal">
+        <div class="lid"><div class="screen sunset"><div class="island"><img src="assets/shots/dev.png" alt="Developer page with three local servers, a git branch, CI passed and two Docker containers" style="--w:56%" loading="lazy"></div><div class="taskbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="base"></div>
+      </div>
+      <ul class="icons reveal">
+        <li><i class="ph ph-hard-drives" aria-hidden="true"></i><p><b>Local servers.</b> Open localhost:3000 straight from the list, or stop it.</p></li>
+        <li><i class="ph ph-git-branch" aria-hidden="true"></i><p><b>Git and CI.</b> Branch, uncommitted changes and the last run, through the GitHub CLI you already use.</p></li>
+        <li><i class="ph ph-terminal-window" aria-hidden="true"></i><p><b>Done pings.</b> A nudge on the island when a long terminal command finishes.</p></li>
+      </ul>
+    </section>
+
+    <!-- All pages -->
+    <section id="pages">
+      <div class="head reveal">
+        <h2 class="h2">Twenty-five pages. <br><span class="grey">Pin the ones you like.</span></h2>
+      </div>
+      <ul class="pages reveal">
+        <li><i class="ph ph-house" aria-hidden="true"></i>Home</li>
+        <li><i class="ph ph-cpu" aria-hidden="true"></i>System</li>
+        <li><i class="ph ph-music-notes" aria-hidden="true"></i>Music</li>
+        <li><i class="ph ph-clipboard-text" aria-hidden="true"></i>Clipboard</li>
+        <li><i class="ph ph-note" aria-hidden="true"></i>Notes</li>
+        <li><i class="ph ph-timer" aria-hidden="true"></i>Timers</li>
+        <li><i class="ph ph-folder-simple" aria-hidden="true"></i>File Shelf</li>
+        <li><i class="ph ph-calendar-blank" aria-hidden="true"></i>Calendar</li>
+        <li><i class="ph ph-cloud-sun" aria-hidden="true"></i>Weather</li>
+        <li><i class="ph ph-clock" aria-hidden="true"></i>Clock</li>
+        <li><i class="ph ph-ruler" aria-hidden="true"></i>Units</li>
+        <li><i class="ph ph-link" aria-hidden="true"></i>Links</li>
+        <li><i class="ph ph-chat-text" aria-hidden="true"></i>Message</li>
+        <li><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>Phone Drop</li>
+        <li><i class="ph ph-hourglass" aria-hidden="true"></i>Screen Time</li>
+        <li><i class="ph ph-arrows-left-right" aria-hidden="true"></i>File Converter</li>
+        <li><i class="ph ph-chart-line-up" aria-hidden="true"></i>Analytics</li>
+        <li><i class="ph ph-currency-circle-dollar" aria-hidden="true"></i>Revenue</li>
+        <li><i class="ph ph-robot" aria-hidden="true"></i>AI Coding</li>
+        <li><i class="ph ph-squares-four" aria-hidden="true"></i>Phone Deck</li>
+        <li><i class="ph ph-calculator" aria-hidden="true"></i>Calculator</li>
+        <li><i class="ph ph-camera" aria-hidden="true"></i>Camera</li>
+        <li><i class="ph ph-text-aa" aria-hidden="true"></i>Screen Text</li>
+        <li><i class="ph ph-device-mobile" aria-hidden="true"></i>Phone</li>
+        <li><i class="ph ph-code" aria-hidden="true"></i>Developer</li>
+      </ul>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="head reveal"><h2 class="h2">Good questions.</h2></div>
+      <div class="faq reveal">
+        <details><summary>My laptop has no notch. Does Islet still work?</summary><p>Yes. Islet draws its own island at the top centre of any screen, so it works on laptops, desktops and external monitors alike.</p></details>
+        <details><summary>Will it get in the way of games, videos or maximized apps?</summary><p>No. When an app fills the screen, Islet shrinks to a thin line by default. You can make it hide completely or stay as it is in Settings, under Gaming.</p></details>
+        <details><summary>Which music apps does it work with?</summary><p>Any app that shows up in the Windows media controls, such as Spotify, Apple Music, YouTube in a browser or VLC.</p></details>
+        <details><summary>Does Islet send my data anywhere?</summary><p>No. Your clipboard, notes, files and phone notifications stay on your PC. Pages that need the internet, like lyrics, weather or a calendar you connect, only fetch what they show.</p></details>
+        <details><summary>How does the phone page get my calls?</summary><p>Through Phone Link, which ships with Windows. Once your phone is connected there, Islet reads the notifications Windows already shows and puts them on the island.</p></details>
+        <details><summary>Can I put it on another monitor or move it to a corner?</summary><p>Yes. In Settings you can pick the screen, keep it centred or move it to the left or right, and change how far it sits from the top.</p></details>
+        <details><summary>Can I change the keyboard shortcuts?</summary><p>Every shortcut, from screen text to opening the island, can be changed or turned off in Settings, under Keys.</p></details>
+        <details><summary>How do I uninstall it?</summary><p>Open Windows Settings, go to Apps, find Islet and choose Uninstall. Nothing else to clean up.</p></details>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final reveal" id="get">
+      <img src="assets/logo.png" alt="" width="120" height="94">
+      <h2 class="h2">Ready when <span class="grad">you are.</span></h2>
+      <a class="btn btn-primary" href="Islet-Setup.exe" download><i class="ph ph-windows-logo" aria-hidden="true"></i>Download for Windows</a>
+      <p class="small">Version 3.7.0 · 211 MB · Windows 11 · Uninstall anytime from Settings</p>
+    </section>
+  </main>
+
+  <div class="dock-bar" aria-hidden="true">
+    <span>Islet for Windows<small>Version 3.7.0 · 211 MB</small></span>
+    <a class="btn btn-primary" href="Islet-Setup.exe" download tabindex="-1">Download</a>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="#top"><img src="assets/favicon.png" alt="" width="26" height="26"><span><b>Islet</b></span></a>
+        <p class="muted">A living island for the top of your Windows screen.</p>
+        <p class="small" style="margin-top:14px">© 2026 Islet. Made for Windows.</p>
+      </div>
+      <div><h3>Explore</h3><ul><li><a href="#tour">Tour</a></li><li><a href="#gaming">Gaming</a></li><li><a href="#music">Music</a></li><li><a href="#phone">Phone</a></li><li><a href="#developers">Developers</a></li></ul></div>
+      <div><h3>Help</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul></div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

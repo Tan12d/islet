@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+build/
+dist/
+
+# never push secrets, logs or personal files
+.env
+.env.*
+*.log
+*.lnk
+.claude/settings.local.json

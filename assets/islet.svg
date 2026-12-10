@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Islet logo: a black island pill with album art and a live waveform on a dusk gradient -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#1B2050"/>
+      <stop offset="1" stop-color="#6A2BC9"/>
+    </linearGradient>
+    <linearGradient id="art" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB347"/>
+      <stop offset="1" stop-color="#FF4F8B"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7DE3FF"/>
+      <stop offset="1" stop-color="#9D8CFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="120" fill="url(#bg)"/>
+  <rect x="36" y="160" width="440" height="192" rx="96" fill="#000000"/>
+  <rect x="78" y="196" width="120" height="120" rx="34" fill="url(#art)"/>
+  <rect x="268" y="226" width="34" height="60" rx="17" fill="url(#wave)"/>
+  <rect x="322" y="196" width="34" height="120" rx="17" fill="url(#wave)"/>
+  <rect x="376" y="220" width="34" height="72" rx="17" fill="url(#wave)"/>
+</svg>
