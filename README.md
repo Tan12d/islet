@@ -1,12 +1,83 @@
-<p align="center"><img src="assets/png/islet-128.png" width="96" alt="Islet logo"></p>
+<p align="center"><img src="website/assets/og.png" alt="Islet: a living island for the top of your Windows screen"></p>
 
-# Islet
+<p align="center">
+  <b>A Dynamic Island for Windows.</b> Now playing, lyrics, notifications, Bluetooth headphones, timers,<br>
+  voice commands and a dozen small tools, in one pill at the top of your screen.
+</p>
 
-*A little island for the top of your Windows screen.* (An islet is a small island.)
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#features-at-a-glance">Features</a> ·
+  <a href="#website">Website</a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="#user-guide">User guide</a>
+</p>
 
-The logo is in `assets/`: `islet.svg` (the logo), `islet.ico` (Windows icon, 16–256 px), `islet.png`, and PNGs in `assets/png/`. `islet-detailed.svg` is an alternative, more detailed version.
+<p align="center"><img src="website/assets/shots/home.png" width="820" alt="The opened Islet panel: now playing, system rings, up next, focus timer, clipboard and notes, with the page dock below"></p>
 
-**Start it:** double-click **Islet** (the shortcut with the logo) in this folder. You can copy that shortcut to your desktop, or right-click it → *Pin to Start* / *Pin to taskbar*.
+<p align="center">
+  <img src="website/assets/shots/music.png" width="420" alt="The music card with a wavy progress bar and synced lyrics">
+  <img src="website/assets/shots/timers.png" width="420" alt="The Timers page">
+</p>
+
+*An islet is a small island.* Islet sits at the top of the screen as a small pill (a MacBook-style notch or a floating
+island), grows into pop-ups when something happens, and opens into a full panel when you hover over it.
+
+## Features at a glance
+- **Music:** album art, a waveform in the album's colour, seek and skip, synced lyrics, and the song's music video.
+  Works with Spotify, YouTube in the browser and anything in the Windows media flyout.
+- **Live pop-ups:** volume, brightness, battery, Caps Lock, Wi-Fi, copied text, camera and microphone in use,
+  meetings, phone notifications and downloads.
+- **Bluetooth headphones:** a card with a turning 3D model, the name and the battery level when they connect.
+- **Voice commands:** press `Ctrl+Alt+V` and say *"next song"*, *"volume up"* or *"open weather"*. Works offline.
+- **Accessible:** works with Windows Narrator. Pop-ups are spoken, and the island can be used with the keyboard alone.
+- **Pages in the dock:** Home, System, Music, Clipboard, Notes, Timers, File Shelf, Calendar, Weather, Clock, Units,
+  Links, Message, Phone Drop, Screen Time, Camera, Screen Text, Phone and Developer (dev servers, git graph, CI, Docker).
+- **Private by default:** clipboard, notes and screen time stay on your PC. Saved API keys are encrypted with Windows.
+
+## Install
+Run **`Islet-Setup.exe`** (make it with `Build Installer.bat`, see [Build from source](#build-from-source)). It needs no Python and no admin rights, installs to
+`%LOCALAPPDATA%\Programs\Islet`, and adds a Start menu entry and an Uninstall button in Windows' Settings → Apps.
+See [Installing Islet as a normal Windows app](#installing-islet-as-a-normal-windows-app) for the options.
+
+Requires Windows 10 or 11.
+
+## Website
+The project's landing page is in [`website/`](website/): a plain HTML, CSS and JavaScript site with no build step
+(`index.html`, `styles.css`, `script.js`, plus `terms.html` and `404.html`). Screenshots and artwork are in
+`website/assets/`.
+
+To preview it locally:
+
+```powershell
+cd website
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>. It can be hosted as-is on any static host (GitHub Pages, Netlify, Vercel).
+
+## Build from source
+1. Install Python 3.10 or newer.
+2. Double-click `Setup.bat` to create the virtual environment and install `requirements.txt`.
+3. Double-click `Start Islet.bat` to run it, or `Build Installer.bat` to make `dist\Islet-Setup.exe`.
+
+`python island.py --self-test report.json` checks that every part loads (media, OCR, Bluetooth, speech and more).
+
+## Project layout
+| Path | What it is |
+|---|---|
+| `island.py` | The island itself: drawing, pop-ups, pages, hotkeys and settings |
+| `pages.py`, `calendar_page.py`, `calc.py`, `converter.py` | Pages you type in (clipboard, notes, links, calendar, calculator…) |
+| `podview.py` | The 3D headphones and earbuds model |
+| `voice.py` | Voice commands |
+| `devtools.py` | Developer page: dev servers, git state and graph, CI, Docker |
+| `lyrics.py`, `thumbs.py`, `webdrawer.py` | Lyrics, album art, the web drawer |
+| `drop.py`, `deck.py`, `phone.py` | Phone Drop, Phone Deck and phone notifications |
+| `build.py`, `installer.py` | Builds the app and the one-file installer |
+| `assets/` | Logo and icons (`islet.svg`, `islet.ico`, PNGs from 16 to 512 px) |
+| `website/` | The landing page |
+
+# User guide
 
 ## What it does
 - **Compact:** shows the time and battery (with a charging bolt).
@@ -74,7 +145,10 @@ Drag any file onto the island. It opens the **File Shelf** and keeps the file th
 - Files stay on the shelf until you remove them, unless you turn on *Remove after dragging out* in Settings → Shelf.
 
 ## Headphones
-When Bluetooth headphones or earbuds connect, the island shows their name and battery level, if the device reports it. It also tells you when they disconnect, and warns you at 20% battery.
+When Bluetooth headphones or earbuds connect, the island shows a card with a turning 3D model (earbuds or over-ear
+headphones, picked from the device's name), the name and the battery level, if the device reports it. It also tells
+you when they disconnect, and warns you at 20% battery. If a card ever doesn't appear,
+`%APPDATA%\WinIsland\bluetooth.log` says why.
 
 ## The panel (new in 3.3)
 Hover over the island and it opens into a wide panel:
@@ -142,6 +216,35 @@ The **Calendar** page in the dock is a month calendar:
    - pops up **10 minutes before** a meeting
    - alerts you with a sound and a **Join** button when a meeting starts. Join links are found automatically for Teams, Google Meet, Zoom, Webex and Jitsi.
 3. The calendar refreshes every 10 minutes, or press **Sync now**. Repeating meetings are handled and cancelled ones are hidden. Keep the link private: anyone who has it can read that calendar.
+
+## Voice commands
+Press **Ctrl+Alt+V** (change it in Settings → Keys), wait for *Listening…*, and say one of:
+- **Music:** "play", "pause", "next song", "previous song"
+- **Volume:** "volume up", "volume down", "mute", "unmute"
+- **Pages:** "open" or "show" plus a page name, for example "open weather" or "show developer"
+- **Island:** "open island", "close island", "hide islet"
+- **Tools:** "start timer", "mute microphone", "read screen", "show camera", "start recording", "what time is it"
+
+It uses Windows' built-in English speech recognizer, so it works offline and only acts on these phrases. Each attempt
+is noted in `%APPDATA%\WinIsland\voice.log`.
+
+## Narrator and keyboard use
+With Windows Narrator (or NVDA) running, Islet speaks its pop-ups, such as *"Boult Audio Airbass connected, battery
+60 percent"* or *"Now playing …"*. Press **Ctrl+Alt+N** to open the island in keyboard mode:
+
+| Key | Does |
+|---|---|
+| Tab / Shift+Tab | Next / previous button, read aloud |
+| Enter or Space | Press the button |
+| Ctrl+Tab / Ctrl+Shift+Tab | Next / previous page |
+| Esc | Close the island |
+
+A blue ring shows the selected button. What Islet spoke is noted in `%APPDATA%\WinIsland\narrator.log`.
+
+## Developer page
+Pick a project folder to see its branch, uncommitted changes (with lines added and removed), the last CI run and
+Docker containers, next to the dev servers running on this PC. The **Commits** card draws a git graph across all
+branches, with branch and tag labels. Hover a commit for its hash and author, and click it to copy the hash.
 
 ## Installing Islet as a normal Windows app
 - **`dist\Islet-Setup.exe`** is a one-file installer (about 200 MB) you can keep or share. It doesn't need Python or admin rights. It installs to `%LOCALAPPDATA%\Programs\Islet` and adds:
